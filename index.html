@@ -192,13 +192,12 @@ ul, ol { list-style: none; }
   right: 0;
   z-index: 1000;
   height: var(--header-height);
+  background: #fff;
   transition: background 0.4s var(--ease-smooth), box-shadow 0.4s;
 }
 
 #site-header.scrolled {
-  background: rgba(250, 250, 248, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #fff;
   box-shadow: 0 1px 0 var(--color-border);
 }
 
@@ -300,8 +299,7 @@ ul, ol { list-style: none; }
 .hero-inner {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 640px;
+  min-height: max(100vh, 640px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
