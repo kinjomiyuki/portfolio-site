@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
 /* ========================================
    PORTFOLIO — Web/UI Designer
@@ -2205,6 +2205,60 @@ textarea {
   .modal-meta-grid { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
 }
 body.modal-open { overflow: hidden; }
+
+/* ── P0 追加: ファーストビュー / 数字 / 作品メタ / 書類リンク ── */
+.hero-headline-jp .hero-line-1,
+.hero-headline-jp .hero-line-2 {
+  font-family: var(--font-serif-jp);
+  font-size: clamp(26px, 4vw, 54px);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+.hero-headline-jp .hero-line-2 { font-size: clamp(15px, 1.8vw, 22px); color: var(--color-mid); margin-top: 14px; letter-spacing: 0.06em; }
+.hero-facts {
+  display: flex; flex-wrap: wrap; gap: 12px 36px;
+  list-style: none; margin: 0 0 28px; padding: 0;
+  opacity: 0; animation: heroFadeUp 0.9s var(--ease-out) 1.05s forwards;
+}
+.hero-facts li { font-size: 12px; color: var(--color-dark); letter-spacing: 0.06em; }
+.hero-facts strong { font-family: var(--font-serif-en); font-size: 22px; font-weight: 400; color: var(--color-dark); margin-left: 6px; }
+.hero-tagline {
+  font-family: var(--font-serif-en); font-style: italic; font-size: 13px;
+  color: var(--color-light); margin-bottom: 32px;
+  opacity: 0; animation: heroFadeUp 0.9s var(--ease-out) 1.1s forwards;
+}
+.stats-block { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--color-border); }
+.stats-title { font-family: var(--font-sans-en); font-size: 11px; letter-spacing: 0.22em; color: var(--color-light); margin-bottom: 28px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.stats-grid li { border-left: 1px solid var(--color-border); padding-left: 20px; }
+.stat-num { display: block; font-family: var(--font-serif-jp); font-size: clamp(22px, 2.6vw, 34px); font-weight: 400; color: var(--color-dark); line-height: 1.3; }
+.stat-num small { font-size: 0.5em; margin-left: 4px; color: var(--color-mid); }
+.stat-label { display: block; margin-top: 8px; font-size: 12px; color: var(--color-mid); line-height: 1.7; }
+.contact-lead a { color: var(--color-dark); text-underline-offset: 3px; }
+.contact-lead { margin-top: 14px; font-size: 13px; line-height: 1.9; }
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-facts { gap: 8px 24px; }
+}
+
+.hero-copy { z-index: 2; }
+.hero-copy .hero-role, .hero-copy .hero-headline, .hero-copy .hero-sub-jp, .hero-copy .hero-facts, .hero-copy .hero-tagline, .hero-copy .hero-link {
+  -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
+  text-shadow: none;
+}
+.hero-copy .hero-link-line { box-shadow: 0 0 0 3px #fff; }
+
+/* WORKSリンクをボタン化して可読性を上げる */
+.hero-copy .hero-link {
+  -webkit-text-stroke: 0; text-shadow: none;
+  background: var(--color-dark); color: #fff;
+  padding: 18px 32px; font-size: 14px; font-weight: 500; letter-spacing: 0.14em;
+  box-shadow: 0 0 0 4px #fff, 0 8px 24px rgba(0,0,0,0.18);
+  transition: background 0.3s var(--ease-smooth), gap 0.3s var(--ease-smooth);
+}
+.hero-copy .hero-link:hover { background: #000; }
+.hero-copy .hero-link-line { background: #fff; width: 36px; box-shadow: none; }
+.hero-copy .hero-link:hover .hero-link-line { width: 56px; }
 </style>
 </head>
 <body>
@@ -2238,15 +2292,20 @@ body.modal-open { overflow: hidden; }
         <!-- 左下：メインコピー -->
         <div class="hero-copy">
           <p class="hero-role">Web &amp; UI Designer</p>
-          <h1 class="hero-headline">
-            <span class="hero-line-1">Design is</span>
-            <span class="hero-line-2">not how it looks.</span>
-            <span class="hero-line-3"><em>It's how it works.</em></span>
+          <h1 class="hero-headline hero-headline-jp">
+            <span class="hero-line-1">Web / UIデザイン歴13年</span>
+            <span class="hero-line-2">要件定義・情報設計から、Figma設計、実装連携まで</span>
           </h1>
           <p class="hero-sub-jp">
-            見る人の感情に届く、意味のあるデザインを。<br>
-            Webデザイン / UIデザイン
+            那覇拠点・フルリモート対応<br>
+            使いやすさと事業成果の両方から、画面と導線を設計します。
           </p>
+          <ul class="hero-facts">
+            <li>デザイン歴<strong>約13年</strong></li>
+            <li>チーム統括<strong>最大9名</strong>／納期遅延ゼロ</li>
+            <li>触れる公開デモ<strong>14本</strong></li>
+          </ul>
+          <p class="hero-tagline">Design is not how it looks. It's how it works.</p>
           <a href="#works" class="hero-link">
             <span>WORKS を見る</span>
             <span class="hero-link-line"></span>
@@ -2299,49 +2358,29 @@ body.modal-open { overflow: hidden; }
             <p class="about-name-jp">藤田 美幸</p>
             <div class="about-divider"></div>
             <p class="about-body">
-              WebデザインおよびUIデザインを専門とするデザイナーです。
-              ユーザー体験の設計から視覚的な表現まで、一貫したデザインプロセスで課題解決に取り組んでいます。
+              藤田みゆき。Web / UI・UXデザイナー、デザイン歴約13年。
             </p>
             <p class="about-body">
-              情報設計・インタラクション設計・ビジュアルデザインを横断し、
-              「意味が届くデザイン」を追求しています。
-              クライアントのビジネス目標とエンドユーザーのニーズの両方を理解した上で、
-              戦略的かつ美しい体験を生み出すことを得意としています。
+              要件定義と情報設計からFigmaでの画面設計、実装チームとの連携までを担当してきました。最大9名のチーム統括では納期遅延ゼロで進行を管理。<br>
+              那覇拠点で、フルリモートの業務委託・正社員案件に対応可能です。
             </p>
             <ul class="about-meta">
-              <li><span class="meta-label">LOCATION</span><span class="meta-value">Tokyo / Okinawa, Japan</span></li>
-              <li><span class="meta-label">SPECIALITY</span><span class="meta-value">Web Design / UI/UX Design</span></li>
-              <li><span class="meta-label">TOOLS</span><span class="meta-value">Figma / Photoshop / Illustrator / HTML&amp;CSS / JavaScript / AI（Claude）</span></li>
+              <li><span class="meta-label">LOCATION</span><span class="meta-value">Naha, Okinawa / フルリモート対応</span></li>
+              <li><span class="meta-label">SPECIALITY</span><span class="meta-value">Web Design / UI・UX Design / 情報設計</span></li>
+              <li><span class="meta-label">TOOLS</span><span class="meta-value">Figma / Photoshop / Illustrator / HTML&amp;CSS</span></li>
               <li><span class="meta-label">LANGUAGES</span><span class="meta-value">日本語（母語）/ English</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="numbers-band" aria-labelledby="numbers-head">
-          <p class="numbers-head" id="numbers-head">By the numbers — 数字で見る実績</p>
-          <div class="numbers-grid">
-            <div class="number-item">
-              <p class="number-value"><span data-count="works">22</span><small>件</small></p>
-              <p class="number-label">制作実績</p>
-              <p class="number-note">企画・設計・デザインを担当</p>
-            </div>
-            <div class="number-item">
-              <p class="number-value"><span data-count="apps">10</span><small>本</small></p>
-              <p class="number-label">Webアプリ / UI</p>
-              <p class="number-note">学習・ヘルスケア・業務ツール</p>
-            </div>
-            <div class="number-item">
-              <p class="number-value"><span data-count="sites">12</span><small>件</small></p>
-              <p class="number-label">Webサイト</p>
-              <p class="number-note">コーポレート・ブランド・LP</p>
-            </div>
-            <div class="number-item">
-              <p class="number-value"><span data-count="demos">14</span><small>本</small></p>
-              <p class="number-label">公開中のデモ</p>
-              <p class="number-note">URLから実際に操作できます</p>
-            </div>
-          </div>
-          <p class="numbers-foot">※ 数値はこのページに掲載している作品の件数です。</p>
+        <div class="stats-block">
+          <p class="stats-title">数字で見る実績</p>
+          <ul class="stats-grid">
+            <li><span class="stat-num">約<span class="count" data-to="13">13</span><small>年</small></span><span class="stat-label">Web / UI・UX デザイン</span></li>
+            <li><span class="stat-num">最大<span class="count" data-to="9">9</span><small>名</small></span><span class="stat-label">デザインチーム統括（納期遅延ゼロ）</span></li>
+            <li><span class="stat-num"><span class="count" data-to="14">14</span><small>本</small></span><span class="stat-label">実際に触れる公開デモ</span></li>
+            <li><span class="stat-num" style="font-size:clamp(16px,1.7vw,21px)">要件定義〜実装連携</span><span class="stat-label">情報設計・Figma設計・進行管理まで一貫対応</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -3091,6 +3130,7 @@ body.modal-open { overflow: hidden; }
             制作依頼・採用に関するお問い合わせは、下記フォームよりお気軽にご連絡ください。<br>
             2営業日以内にご返信いたします。
           </p>
+          <p class="contact-lead">お仕事のご相談はメール（<a href="mailto:myk06w@gmail.com">myk06w@gmail.com</a>）でも受け付けています。</p>
         </div>
         <div class="contact-layout">
           <form class="contact-form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -3355,6 +3395,34 @@ body.modal-open { overflow: hidden; }
   })();
   </script>
 
+  <script>
+  /* 数字で見る実績: カウントアップ演出（画面に入ったら1回だけ） */
+  (function () {
+    var els = document.querySelectorAll('.stats-grid .count');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach(function (el) { el.textContent = '0'; });
+    var run = function (el, delay) {
+      var to = parseInt(el.getAttribute('data-to'), 10), dur = 1600, t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * e);
+        if (p < 1) requestAnimationFrame(step); else el.textContent = to;
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, delay);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var items = Array.prototype.slice.call(document.querySelectorAll('.stats-grid .count'));
+        items.forEach(function (el, i) { run(el, i * 150); });
+        io.disconnect();
+      });
+    }, { threshold: 0.4 });
+    io.observe(document.querySelector('.stats-grid'));
+  })();
+  </script>
 </body>
 </html>
 >
