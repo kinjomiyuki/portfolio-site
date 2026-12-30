@@ -1,0 +1,3 @@
+# React Native 版デモのAI機能を、既存のサーバー（APIキーはそちらだけにある）へ中継する
+/apps/uiux/api/chat      https://uiux-learning.netlify.app/api/chat                         200
+/apps/one-step/api/ask   https://one-step-programing.netlify.app/.netlify/functions/ask     200
