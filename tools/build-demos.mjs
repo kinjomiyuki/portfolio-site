@@ -7,11 +7,6 @@ import path from 'node:path';
 const root = path.join(import.meta.dirname, '..');
 const apps = ['tsubonavi', 'workarea', 'uiux', 'marketing', 'one-step', 'recovery-tracker', 'requibot', 'valance'];
 
-// 別サイトから直接呼べない API は、_redirects で中継する
-const apiPaths = {
-  uiux: '/apps/uiux/api/chat',
-};
-
 function replaceInFile(file, from, to) {
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replaceAll(from, to));
 }
@@ -20,7 +15,6 @@ function build(name) {
   const source = path.join(root, '..', `${name}-app`);
   const out = path.join(root, 'public', 'apps', name);
   const env = { ...process.env, WEB_BASE_URL: `/apps/${name}` };
-  if (apiPaths[name]) env.EXPO_PUBLIC_API_URL = apiPaths[name];
 
   // API の URL はビルド時に埋め込まれるため、キャッシュは使わない
   const expo = path.join(source, 'node_modules', 'expo', 'bin', 'cli');
