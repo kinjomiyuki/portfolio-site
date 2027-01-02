@@ -10,7 +10,6 @@ const apps = ['tsubonavi', 'workarea', 'uiux', 'marketing', 'one-step', 'recover
 // 別サイトから直接呼べない API は、_redirects で中継する
 const apiPaths = {
   uiux: '/apps/uiux/api/chat',
-  'one-step': '/apps/one-step/api/ask',
 };
 
 function replaceInFile(file, from, to) {
