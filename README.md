@@ -34,7 +34,6 @@ public/        公開するファイル（Netlify はここだけを配信する
   images/ videos/
   apps/        作品デモ（tools/build-demos.mjs で書き出したもの）
   _headers     セキュリティヘッダー
-  _redirects
 tools/         サムネイルの作成、デモの書き出し
 ```
 
