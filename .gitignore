@@ -8,4 +8,4 @@ node_modules
 .netlify
 
 # Screenshots used only by build scripts
-images/_shots/
+tools/_shots/

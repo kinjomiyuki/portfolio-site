@@ -20,20 +20,22 @@
 
 | Area | Tech |
 |---|---|
-| Site | HTML, CSS, JavaScript(`index.html` 1ファイル構成) |
-| Media | 画像、ヒーロー動画(`videos/`) |
-| Tools | Node.js スクリプト(サムネイルの撮影と更新) |
+| Site | HTML, CSS, JavaScript |
+| Media | 画像、動画 |
+| Tools | Node.js、Python(`tools/`) |
 | Hosting | Netlify |
 
 ## Project Structure
 
 ```
-portfolio/
-├── index.html              サイト本体
-├── images/                 作品のサムネイルやスクリーンショット
-├── videos/                 ヒーロー動画
-├── capture-thumbnails.mjs  作品サイトのスクリーンショットを撮る
-└── update-thumbnails.mjs   サムネイルを更新する
+public/        公開するファイル（Netlify はここだけを配信する）
+  index.html
+  css/ js/
+  images/ videos/
+  apps/        作品デモ（tools/build-demos.mjs で書き出したもの）
+  _headers     セキュリティヘッダー
+  _redirects
+tools/         サムネイルの作成、デモの書き出し
 ```
 
 ## Development with AI
